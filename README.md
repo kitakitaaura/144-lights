@@ -2,7 +2,9 @@
 
 A web page that runs GPT-2 small in your browser, shows its next-word guesses, and lets you switch off any of its 144 attention heads to see what changes. There is no backend. What you type stays on your device.
 
-## Run it
+**Try it: https://kitakitaaura.github.io/144-lights/** (the first visit downloads about 175 MB)
+
+## Run it yourself
 
 ```bash
 git clone https://github.com/kitakitaaura/144-lights
@@ -10,9 +12,9 @@ cd 144-lights
 python3 tools/serve.py
 ```
 
-The clone is about 190 MB, because the model file is included. The server needs only Python 3.
+The clone downloads about 150 MB, because the model file is included. The server needs only Python 3.
 
-Open http://localhost:8144/site/. To publish it, upload the `site/` folder to any static host. `site/_headers` sets the headers in the format Cloudflare Pages and Netlify read. Without those headers the page still works, but the WASM fallback runs on one thread and is several times slower. No file is larger than 20 MiB, because some static hosts limit file size.
+Open http://localhost:8144/site/. To publish it, upload the `site/` folder to any static host. `site/_headers` sets the headers in the format Cloudflare Pages and Netlify read. Without those headers the page still works, but the WASM fallback runs on one thread and is several times slower. GitHub Pages can't send them, so the live page has that limit. WebGPU isn't affected. No file is larger than 20 MiB, because some static hosts limit file size.
 
 ## How it works
 
