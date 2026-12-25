@@ -1,0 +1,73 @@
+{
+ "max_tokens": 64,
+ "model": [
+  {
+   "path": "model/gpt2-b9a794e0a13c.bin",
+   "bytes": 20971520,
+   "sha256": "b9a794e0a13caa2e4462ef0457aaeeaf509f3aa1b9acccf74905527cc5c0dac8"
+  },
+  {
+   "path": "model/gpt2-4a0adaeec3dd.bin",
+   "bytes": 20971520,
+   "sha256": "4a0adaeec3dde4c05c4cb3d92bc6cacd545f85fcc14775b96936b3283c365835"
+  },
+  {
+   "path": "model/gpt2-42f06a55e463.bin",
+   "bytes": 20971520,
+   "sha256": "42f06a55e4632fa1db3337c3bb7ec4fe2834ca87da5c3fe12a557d8b36e2f4ca"
+  },
+  {
+   "path": "model/gpt2-6b85792d6599.bin",
+   "bytes": 20971520,
+   "sha256": "6b85792d6599c40a97cb52996e283e5e77eb435d10dda7b7dbc2c347978821e2"
+  },
+  {
+   "path": "model/gpt2-e0f4f2b62260.bin",
+   "bytes": 20971520,
+   "sha256": "e0f4f2b62260166ed87e12790e726f22966255f10bcdb3a1ec597ddb7d242bd6"
+  },
+  {
+   "path": "model/gpt2-030f8c7ff8a9.bin",
+   "bytes": 20971520,
+   "sha256": "030f8c7ff8a9da0f2bff97d2881b498c44540db9e28202d233668ab49dc5f706"
+  },
+  {
+   "path": "model/gpt2-f79c9f39dc46.bin",
+   "bytes": 19395992,
+   "sha256": "f79c9f39dc464870c8e9c72b11eba46b9dd2ee6a7a70c9bf6290f8a4f540fb8e"
+  }
+ ],
+ "tokenizer": [
+  {
+   "path": "model/vocab.json",
+   "bytes": 1042301,
+   "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+  },
+  {
+   "path": "model/merges.txt",
+   "bytes": 456318,
+   "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+  }
+ ],
+ "runtime": {
+  "webgpu": [
+   {
+    "path": "model/ort-webgpu-fdfe42aa423b.wasm",
+    "bytes": 20971520,
+    "sha256": "fdfe42aa423bb3c58ed9c596aa27b297b95264462235b09905f201d1735f48ac"
+   },
+   {
+    "path": "model/ort-webgpu-b1f726483ea2.wasm",
+    "bytes": 7776218,
+    "sha256": "b1f726483ea256d7a5255558922d4d2d136738bd6150d269ed2cd20452d31bab"
+   }
+  ],
+  "wasm": [
+   {
+    "path": "model/ort-wasm-4b884c203b0f.wasm",
+    "bytes": 14848852,
+    "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+   }
+  ]
+ }
+}

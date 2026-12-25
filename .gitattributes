@@ -1,0 +1,4 @@
+# The page checks these files against a hash, so git must not change line endings.
+site/model/** -text
+site/vendor/** -text
+tests/** -text

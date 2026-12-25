@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>144 lights: break a small language model</title>
+<meta name="description" content="watch gpt-2 guess the next word, then switch off parts of it and see what it says instead. runs in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>144 lights</h1>
+  <button id="theme" type="button" class="quiet">light</button>
+</header>
+
+<main>
+  <p class="lede">this is gpt-2, a small language model from 2019, running in this tab. it guesses the next word
+    using 144 little parts called attention heads. each light below is one of them. switch some off and see what it
+    says instead.</p>
+
+  <p class="examples"><label for="text">type a sentence,</label> or try <span id="examples"></span></p>
+
+  <section id="stage" aria-label="sentence">
+    <div class="sentence">
+      <div id="mirror" aria-hidden="true"></div>
+      <textarea id="text" spellcheck="false" autocomplete="off" aria-describedby="look"></textarea>
+      <svg id="lines" aria-hidden="true"></svg>
+    </div>
+    <p id="look"></p>
+    <p id="headline" role="status"></p>
+  </section>
+
+  <div id="loader">
+    <button id="load" type="button" class="main" disabled>checking your browser…</button>
+    <p id="loadNote" role="status"></p>
+    <progress id="progress" max="1" value="0" hidden aria-label="download"></progress>
+  </div>
+
+  <div class="bench">
+    <section class="board" aria-label="the 144 heads">
+      <div class="axis" aria-hidden="true">layers go down, heads go across</div>
+      <div id="grid" role="group" aria-label="144 switches, 12 layers of 12 heads. arrow keys move, enter switches one off"></div>
+      <p id="detail"></p>
+      <ul class="legend">
+        <li><i class="key full"></i><span>off made <span class="topword">the top word</span> <b>less</b> likely</span></li>
+        <li><i class="key ring"></i><span>off made <span class="topword">the top word</span> <b>more</b> likely</span></li>
+        <li><i class="key cross"></i>you switched it off</li>
+      </ul>
+      <p class="fine">bigger and bolder means a bigger change. full size is half as likely, or twice.</p>
+    </section>
+
+    <section class="results" aria-label="guesses">
+      <div class="sides">
+        <div>
+          <h2>all heads on</h2>
+          <ol id="before"></ol>
+        </div>
+        <div>
+          <h2 id="afterTitle">with some off</h2>
+          <ol id="after"></ol>
+          <div id="nothingOff">
+            <p>nothing's off yet. click any light, or</p>
+            <button id="suggest" type="button" class="main"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="strongest" type="button">switch off the strongest</button>
+        <button id="reset" type="button">reset</button>
+        <button id="copy" type="button">copy link</button>
+      </div>
+
+      <fieldset>
+        <legend>when a head is off, swap its output for</legend>
+        <label><input type="radio" name="swap" value="mean" checked> its average</label>
+        <label><input type="radio" name="swap" value="zero"> zeros</label>
+        <p class="fine">the average keeps a head's usual output and drops only what's specific to your sentence, while
+          zeros drop everything, which can also upset the layers after it.</p>
+      </fieldset>
+      <p id="status" class="fine"></p>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2>small print</h2>
+    <p>the lines show where a head looks, not why gpt-2 answered. a head can stare at a word and change nothing. to see
+      what a head does to the answer, switch it off.</p>
+    <p>a dim light doesn't prove a head is useless. other heads can cover for it. switch off a few together and the
+      guess may change more than any one of them would suggest.</p>
+    <p>each light is measured by switching off that one head and leaving the other 143 on, for the sentence you typed.
+      a different sentence lights up differently.</p>
+    <p>raw logit is the score gpt-2 gives a word before turning scores into percentages. it can go up while the word
+      gets less likely, if other words' scores go up more. that's why the lights follow the percentages.</p>
+    <p>heads are named layer.head, counting from 0, so 10.2 is layer 10, head 2. gpt-2 reads text in chunks that are
+      mostly whole words, but not always.</p>
+    <p>what you type stays on your device. shared links keep the sentence after the #, which browsers don't send to
+      servers.</p>
+    <p>people have mapped which heads matter for the mary and john sentence:
+      <a href="https://arxiv.org/abs/2211.00593">wang and others, 2022</a>.</p>
+  </section>
+</main>
+</body>
+</html>
